@@ -1,8 +1,5 @@
 "use strict";
 
-// Clean runtime entry to avoid duplicated legacy scripts.
-// Keep this file as the single source for site interactions.
-
 const DEFAULT_BIRTHDAY = { month: 3, day: 31 };
 const STORAGE_KEY = "jahanwi_countdown_data_v6";
 const MAX_DAILY_MESSAGES = 24;
