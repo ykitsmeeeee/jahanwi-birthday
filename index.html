@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jahanwi Birthday Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="screen-noise"></div>
+  <div class="scanlines"></div>
+  <div class="flicker"></div>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <main class="terminal-shell">
+    <header class="topbar">
+      <div class="brand">JAHANWI YOU ARE THE BESTTTTTTTTTT!!</div>
+      <div class="topbar-actions">
+        <button class="btn tiny" id="soundToggle" type="button">SFX: ON</button>
+        <button class="btn tiny" id="settingsToggle" type="button">SET DATE</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="subtitle">Daily access recommended. Magic level increases per visit.</p>
+      <h1 class="title glitch" data-text="YOUR DAY PRINCESSSSSSSSSSSSSS IT'S COMING">YOUR DAY PRINCESSSSSSSSSSSSSS IT'S COMING</h1>
+      <div class="countdown" id="countdown"></div>
+      <p class="status-line" id="statusLine">Booting timeline...</p>
+      <div class="special-mode hidden" id="birthdaySpecial">
+        <div class="special-title">BIRTHDAY SPECIAL MODE: ONLINE</div>
+        <p class="special-text">Today all vaults are open. Peak celebration protocol is active.</p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Daily Unlocks</h2>
+        <p class="muted">One new surprise is unlocked per day.</p>
+        <div id="unlockMeta" class="unlock-meta"></div>
+        <ul id="dailyList" class="daily-list"></ul>
+      </article>
+
+      <article class="panel">
+        <h2>Signal Decoder Mini Game</h2>
+        <p class="muted">Repeat the blinking pattern. Complete 4 rounds to reveal a secret.</p>
+        <div class="game-controls">
+          <button class="btn" type="button" id="startGame">START GAME</button>
+          <button class="btn ghost" type="button" id="resetGame">RESET</button>
+        </div>
+        <p id="gameStatus" class="status-mini">Waiting for input...</p>
+        <div class="pad-grid" id="padGrid">
+          <button class="pad" data-pad="0" aria-label="pad 1"></button>
+          <button class="pad" data-pad="1" aria-label="pad 2"></button>
+          <button class="pad" data-pad="2" aria-label="pad 3"></button>
+          <button class="pad" data-pad="3" aria-label="pad 4"></button>
+        </div>
+        <p id="gameSecret" class="game-secret"></p>
+      </article>
+    </section>
+
+    <section class="panel draggable-zone">
+      <h2>Memory Disk Drawer</h2>
+      <p class="muted">Drag these disks around. Double-click to read.</p>
+      <div class="disk-wrap">
+        <div class="disk draggable" data-message="I ain't going to hell princess without telling you everytime that you are the best thing that has ever happened to me.">FOR YOU </div>
+        <div class="disk draggable" data-message="Future log: best smile detected in every timeline and to me also yeah.">Click this you won't regret</div>
+        <div class="disk draggable" data-message="Reminder: your laugh is a permanent power source and your smile I will cherish it till the end of time.">I hope you're happy girl!</div>
+      </div>
+      <p class="status-mini" id="diskMessage">No disk selected.</p>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Gift Vault</h2>
+        <p class="muted">Tiny lovey rewards unlock as you play.</p>
+        <div class="score-row">
+          <span id="totalWins">Wins: 0</span>
+          <span id="totalFails">Fails: 0</span>
+          <span id="dailyUnlocked">Daily unlocks: 1/4</span>
+        </div>
+        <div class="gift-grid" id="giftGrid"></div>
+        <div class="sticker-stack" id="stickerStack"></div>
+      </article>
+
+      <article class="panel">
+        <h2>Pixel Catch</h2>
+        <p class="muted">Catch falling hearts. Click them before they disappear.</p>
+        <div class="game-controls">
+          <button class="btn" type="button" id="catchStart">START</button>
+        </div>
+        <p class="status-mini" id="catchStatus">Score: 0</p>
+        <div class="catch-field" id="catchField"></div>
+        <p class="taunt" id="catchTaunt"></p>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Memory Match</h2>
+        <p class="muted">Easy and cute: match all cards in the tiny grid.</p>
+        <div class="game-controls">
+          <button class="btn" type="button" id="memoryStart">NEW BOARD</button>
+        </div>
+        <p class="status-mini" id="memoryStatus">Matches: 0/4</p>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <p class="taunt" id="memoryTaunt"></p>
+      </article>
+
+      <article class="panel">
+        <h2>Retro Dodge</h2>
+        <p class="muted">Move left/right and survive for 20 seconds.</p>
+        <div class="game-controls">
+          <button class="btn" type="button" id="dodgeStart">START</button>
+        </div>
+        <p class="status-mini" id="dodgeStatus">Time: 0s</p>
+        <div class="dodge-field" id="dodgeField">
+          <div class="runner" id="runner">💚</div>
+        </div>
+        <p class="taunt" id="dodgeTaunt"></p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Guess the Emoji</h2>
+      <p class="muted">Pick the emoji that matches today’s hidden mood.</p>
+      <div class="game-controls">
+        <button class="btn" type="button" id="emojiNew">NEW ROUND</button>
+      </div>
+      <p class="status-mini" id="emojiPrompt">Choose one:</p>
+      <div class="emoji-options" id="emojiOptions"></div>
+      <p class="taunt" id="emojiTaunt"></p>
+      <p class="game-secret" id="emojiReward"></p>
+    </section>
+
+    <section class="panel controls-panel hidden" id="settingsPanel">
+      <h2>Birthday Config</h2>
+      <p class="muted">I'll always remember this special day till the end of time.</p>
+      <form id="settingsForm" class="settings-form">
+        <label>
+          Month
+          <input id="monthInput" type="number" min="1" max="12" required />
+        </label>
+        <label>
+          Day
+          <input id="dayInput" type="number" min="1" max="31" required />
+        </label>
+        <button class="btn" type="submit">SAVE DATE</button>
+      </form>
+      <p class="status-mini" id="settingsStatus"></p>
+    </section>
+  </main>
+
+  <script src="love.js"></script>
+</body>
+</html>
